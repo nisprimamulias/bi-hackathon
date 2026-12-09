@@ -19,7 +19,7 @@ NAME = "IRIS"
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
 
-README = """NOT YOU? LOCKED.  -  how to open it
+README = """IRIS: NOT YOU? LOCKED.  -  how to open it
 ====================================
 
 1. Drag "IRIS" into the Applications folder.
