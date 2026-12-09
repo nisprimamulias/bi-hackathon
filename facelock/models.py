@@ -10,7 +10,7 @@ FILES = {
 
 
 def ensure_models() -> dict:
-    MODELS.mkdir(exist_ok=True)
+    MODELS.mkdir(parents=True, exist_ok=True)
     paths = {}
     for name, url in FILES.items():
         p = MODELS / name

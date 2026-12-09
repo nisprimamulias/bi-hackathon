@@ -53,7 +53,7 @@ def main():
     cv2.destroyAllWindows()
     if len(feats) < 5:
         raise SystemExit("Not enough samples captured; try again in better light.")
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     np.save(OWNER_FILE, np.stack(feats))
     cfg.save()
     print(f"Saved {len(feats)} samples to {OWNER_FILE} (stays on this laptop).")

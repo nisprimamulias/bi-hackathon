@@ -1,0 +1,34 @@
+IRIS - VOICE-OVER SCRIPT  (about 70 seconds)
+Tone: soft, warm, calm, friendly. Not a hard sell. Smile a little. Natural pace.
+Record each scene as its own file if you can, named 1-title ... 8-outro. Leave about half a second of silence at the start and end of each clip.
+The credits scene (9) is silent.
+
+---------------------------------------------------------------
+1 - title
+Meet IRIS. The Identity Recognition and Intrusion Shield for your Mac.
+
+2 - why
+Why does this matter? We work with confidential data every day, and one glance from the wrong person is a leak. In our own teams, a forgotten lock means a colleague hacks your laptop as a prank. Today it's a joke. Tomorrow it could be a breach. Locking is manual, and people forget.
+
+3 - how
+It's a Mac menu bar app. The webcam checks who is actually at the keyboard. Everything runs on your laptop, with no cloud and no account.
+
+4 - intruder
+If it isn't you, or nobody is there, the Mac speaks up, takes a photo, and locks, in about three seconds.
+
+5 - report
+When you come back, a report shows who tried, and exactly when.
+
+6 - shoulder
+A second face over your shoulder blurs your screen and warns you within a second. and if u want to share your screen? easy, you can pause in just one click.
+
+7 - privacy
+Your face data never leaves your Mac. Anyone can install it from a simple download, and register their face in under a minute.
+
+8 - outro
+IRIS. Not you? Locked. Your laptop, only yours.
+
+9 - credits (silent)
+
+---------------------------------------------------------------
+Pronunciation: IRIS = "EYE-ris". Say the full name once in scene 1 and once as the short name in scene 8.

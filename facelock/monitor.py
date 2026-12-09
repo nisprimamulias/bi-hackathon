@@ -26,6 +26,12 @@ class Monitor:
         self.was_locked = False
         self.was_paused = False
 
+    def reload_owner(self):
+        """Pick up a new enrolment (and name) without restarting."""
+        self.owner_feats = np.load(OWNER_FILE)
+        self.cfg.owner_name = Config.load().owner_name
+        self.guard.reset()
+
     # -- helpers ---------------------------------------------------------
     def _open(self):
         self.cap = cv2.VideoCapture(self.cfg.camera_index)
@@ -86,7 +92,7 @@ class Monitor:
         intr = [e for e in events if e["kind"] == "intruder"]
         if intr:
             t = intr[-1]["ts"][11:16]
-            actions.notify("Not You? Locked.", f"Someone tried to use your laptop at {t}")
+            actions.notify("IRIS", f"Someone tried to use your laptop at {t}")
             self._say(f"Welcome back. Someone tried to use your laptop at {t}")
         actions.open_file(path)
 
@@ -114,7 +120,7 @@ class Monitor:
                     self._open()
                     self.guard.reset()
                     self.on_status("Watching")
-                    actions.notify("Not You? Locked.", "Protection is back on")
+                    actions.notify("IRIS", "Protection is back on")
                 if actions.is_locked():
                     self.was_locked = True
                     self.on_status("Locked")

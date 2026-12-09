@@ -3,7 +3,7 @@ import ctypes
 import plistlib
 import subprocess
 import sys
-from .config import ROOT
+from .config import ROOT, FROZEN
 
 
 def lock_screen() -> None:
@@ -53,8 +53,13 @@ class Alert:
     def show(self, text: str, blur: bool = True) -> None:
         if self.proc and self.proc.poll() is None:
             return
-        cmd = [sys.executable, "-m", "facelock.alert_window", text] + (["--blur"] if blur else [])
-        self.proc = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        flags = ["--blur"] if blur else []
+        if FROZEN:      # inside the bundled app the executable dispatches on a flag
+            cmd = [sys.executable, "--alert", text] + flags
+        else:
+            cmd = [sys.executable, "-m", "facelock.alert_window", text] + flags
+        self.proc = subprocess.Popen(cmd, cwd=str(ROOT) if ROOT.exists() else None,
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def hide(self) -> None:
         if self.proc and self.proc.poll() is None:

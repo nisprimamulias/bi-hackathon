@@ -12,4 +12,4 @@ echo "Next: look at the camera while enrolling (allow camera access when asked).
 if [ -n "$NAME" ]; then .venv/bin/python enroll.py "$NAME"; else .venv/bin/python enroll.py; fi
 .venv/bin/python make_app.py
 echo
-echo "Done. Double-click 'Not You Locked.app' (or: open 'Not You Locked.app')."
+echo "Done. Double-click 'IRIS.app' (or: open 'IRIS.app')."
