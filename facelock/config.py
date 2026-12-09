@@ -1,11 +1,21 @@
 """Settings + paths. Everything lives under ./data (never leaves the laptop)."""
 import json
+import os
+import sys
 from dataclasses import dataclass, asdict, fields
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+FROZEN = getattr(sys, "frozen", False)          # True inside the standalone (PyInstaller) app
+if FROZEN:
+    # Bundle is read-only: models ship inside it, user data lives in Application Support.
+    ROOT = Path(os.environ.get("NYL_HOME") or Path.home() / "Library" / "Application Support" / "NotYouLocked")
+    MODELS = Path(sys._MEIPASS) / "models"
+    ASSETS = Path(sys._MEIPASS) / "assets"
+else:
+    ROOT = Path(__file__).resolve().parent.parent
+    MODELS = ROOT / "models"
+    ASSETS = ROOT / "assets"
 DATA = ROOT / "data"
-MODELS = ROOT / "models"
 INTRUDERS = DATA / "intruders"
 OWNER_FILE = DATA / "owner.npy"
 CONFIG_FILE = DATA / "config.json"
@@ -40,5 +50,5 @@ class Config:
         return cfg
 
     def save(self) -> None:
-        DATA.mkdir(exist_ok=True)
+        DATA.mkdir(parents=True, exist_ok=True)
         CONFIG_FILE.write_text(json.dumps(asdict(self), indent=2))

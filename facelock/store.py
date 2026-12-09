@@ -8,7 +8,7 @@ from .config import DATA, INTRUDERS, EVENTS_FILE, REPORT_FILE
 
 
 def log_event(kind: str, frame=None, note: str = "") -> dict:
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     INTRUDERS.mkdir(parents=True, exist_ok=True)
     now = datetime.now()
     ev = {"ts": now.isoformat(timespec="seconds"), "kind": kind, "note": note,
@@ -57,7 +57,7 @@ def build_report(owner_name: str) -> str:
             f'<div class="card">{img}<div><h3>{html.escape(TITLES.get(e["kind"], e["kind"]))} {new}</h3>'
             f'<p>{t:%A %H:%M:%S}</p><p class="n">{html.escape(e.get("note", ""))}</p></div></div>')
     body = "\n".join(cards) or "<p>All quiet. Nobody tried anything.</p>"
-    page = f"""<!doctype html><meta charset=utf-8><title>Not You? Locked.</title>
+    page = f"""<!doctype html><meta charset=utf-8><title>IRIS</title>
 <style>body{{font-family:-apple-system,sans-serif;background:#111;color:#eee;max-width:760px;margin:30px auto}}
 .card{{display:flex;gap:16px;background:#1c1c1e;border-radius:12px;padding:14px;margin:12px 0}}
 img{{width:240px;border-radius:8px}}h3{{margin:0 0 6px}}.n{{color:#999}}

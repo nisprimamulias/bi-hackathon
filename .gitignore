@@ -3,9 +3,16 @@ data/
 # generated
 .venv/
 models/
-Not You Locked.app/
+IRIS.app/
 __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
 dist/
+build/
+
+# local-only media (music licence / personal voice clips) and old build
+Not You Locked.app/
+assets/music/
+assets/voice/
+.DS_Store

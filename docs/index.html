@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRIS: Identity Recognition &amp; Intrusion Shield</title>
+<meta name="description" content="IRIS (Identity Recognition & Intrusion Shield) locks your Mac when someone who isn't you sits down. Face checks run 100% on your laptop.">
+<style>
+  :root {
+    --bg: #0e0f13; --panel: #171922; --line: #2a2d3a; --text: #f3f4f8; --muted: #a2a7b8;
+    --red: #e5484d; --red-soft: #3a1a1d; --ok: #3dd68c;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fafafb; --panel: #ffffff; --line: #e3e5ec; --text: #14161c; --muted: #5b6072; --red-soft: #fdeaea; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 72px 0 40px; text-align: center; }
+  .logo { display:block; margin:0 auto 14px; border-radius:28px; }
+  .acr { font-size: clamp(16px, 2.6vw, 22px); color: var(--muted); letter-spacing: .02em; margin: 0 0 14px; }
+  .acr b { color: var(--red); font-size: 1.15em; }
+  .lock { width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 22px; background: var(--red);
+          display: grid; place-items: center; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .sub { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  a.btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  a.primary { background: var(--red); color: #fff; }
+  a.ghost { border: 1.5px solid var(--line); color: var(--text); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  section { padding: 40px 0; }
+  h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--red-soft); color: var(--red);
+         font-weight: 700; display: grid; place-items: center; }
+  .alert { background: var(--red); color: #fff; border-radius: 22px; padding: 28px; text-align: center; max-width: 640px; margin: 0 auto; }
+  .alert b { display: block; font-size: 26px; margin: 4px 0 10px; }
+  .alert span { display: inline-block; background: #fff; color: var(--red); font-weight: 700; padding: 8px 16px; border-radius: 999px; margin: 4px; font-size: 15px; }
+  .alert span.o { background: transparent; color: #fff; border: 2px solid #fff; }
+  .priv { border-left: 4px solid var(--ok); }
+  ul { padding-left: 20px; color: var(--muted); }
+  li { margin: 6px 0; }
+  footer { padding: 36px 0 60px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+  video, .video { width: 100%; aspect-ratio: 16/9; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
+                  display: grid; place-items: center; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img class="logo" src="icon.png" width="132" height="132" alt="IRIS logo: a shield with an eye">
+  <h1>IRIS</h1>
+  <p class="acr"><b>I</b>dentity <b>R</b>ecognition &amp; <b>I</b>ntrusion <b>S</b>hield</p>
+  <p class="sub">Your Mac checks who is at the keyboard. <b style="color:var(--red)">Not you? Locked.</b></p>
+  <div class="cta">
+    <a class="btn primary" href="#demo">Watch the 90-second demo</a>
+    <a class="btn ghost" href="https://github.com/nisprimamulias/bi-hackathon/releases">Download for Mac (Apple Silicon)</a>
+    <a class="btn ghost" href="https://github.com/nisprimamulias/bi-hackathon">View the code</a>
+  </div>
+  <p class="note">100% on-device &middot; no cloud &middot; no account &middot; no extra hardware</p>
+</header>
+
+<section>
+  <h2>Why it matters</h2>
+  <p style="color:var(--muted);max-width:760px">We work with confidential data every day. A password only protects the moment you log in. After that, one forgotten lock, or one glance over your shoulder, can expose it.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>Confidential data on screen</h3><p>Analysts and teams open sensitive data all day. If the wrong person sees it, that is a leak, whether or not it was malicious.</p></div>
+    <div class="card"><h3>Forgotten locks get "hacked"</h3><p>In our own teams, colleagues "hack" laptops that were left unlocked as a prank. Funny today. The same gap is a breach tomorrow.</p></div>
+    <div class="card"><h3>Locking is manual</h3><p>People forget, run to a meeting, or get distracted. Security that depends on remembering will fail. This makes it automatic.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card step"><div class="num">1</div><div><h3>Register your face</h3><p>A friendly setup window guides 10 quick poses. Takes under a minute.</p></div></div>
+    <div class="card step"><div class="num">2</div><div><h3>It keeps watch</h3><p>The webcam checks every half second, entirely on your Mac.</p></div></div>
+    <div class="card step"><div class="num">3</div><div><h3>It acts</h3><p>Not you, or nobody there? It warns, photographs and locks instantly.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Intruder lock</h3><p>"Nice try, you're not Prima." A photo is saved and the screen locks in about 3 seconds.</p></div>
+    <div class="card"><h3>Walk-away lock</h3><p>Leave your desk and your Mac locks itself. Grace periods stop it locking when you just turn your head.</p></div>
+    <div class="card"><h3>"While you were away" report</h3><p>When you unlock, see who tried, and exactly when.</p></div>
+    <div class="card"><h3>Shoulder-surfer alert</h3><p>A second face behind you blurs the screen with a warning within about a second.</p></div>
+    <div class="card"><h3>One-click Pause</h3><p>Sharing your screen with your boss? Pause for 5 min to 1 hour right from the popup. It resumes by itself.</p></div>
+    <div class="card"><h3>Anyone can install it</h3><p>Drag-and-drop DMG with a first-run setup. No terminal needed.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The warning you'll see</h2>
+  <div class="alert">
+    <div style="font-size:42px">⚠️</div>
+    <b>SOMEONE IS LOOKING AT YOUR SCREEN</b>
+    <div>Presenting or sharing your screen? Pause protection:</div>
+    <div style="margin-top:12px"><span class="o">Pause 5 min</span><span>Pause 15 min</span><span class="o">Pause 1 hour</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Private by design</h2>
+  <div class="card priv">
+    <ul>
+      <li>Face detection and matching run <b>locally</b>. Camera images are never uploaded.</li>
+      <li>Only a numeric face signature and your intruder snapshots are stored, in your own user folder.</li>
+      <li>The camera light is off whenever protection is paused.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Demo</h2>
+  <video controls preload="metadata" poster="poster.jpg" playsinline>
+    <source src="demo.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="demo.mp4">Download it</a>.
+  </video>
+  <p class="note" style="text-align:center">Animated illustration of the real app, 1 min 26 s, with voice-over and subtitles.</p>
+</section>
+
+<section>
+  <h2>The team</h2>
+  <div class="grid">
+    <div class="card"><h3>Nisprima Suparman</h3></div>
+    <div class="card"><h3>Albers Dwiyanda</h3></div>
+    <div class="card"><h3>Laela Biella</h3></div>
+  </div>
+</section>
+
+<section>
+  <h2>Honest limits, and what's next</h2>
+  <ul>
+    <li>A printed photo of the owner could fool basic face matching. Next step: blink / liveness check.</li>
+    <li>Apple Silicon Macs only for now. Unsigned build: first launch needs "Open Anyway" in System Settings.</li>
+    <li>Next: Touch ID-style fast unlock when the owner returns, multi-owner support, and an enterprise policy mode.</li>
+  </ul>
+</section>
+
+<footer>
+  <b>Built by Nisprima Suparman, Albers Dwiyanda and Laela Biella.</b><br>
+  IRIS was made at the hackathon with OpenCV (YuNet + SFace), NumPy, rumps, PyObjC and PyInstaller, pair-programmed with an AI coding assistant.
+</footer>
+</div>
+</body>
+</html>

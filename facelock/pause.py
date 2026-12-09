@@ -6,12 +6,12 @@ FOREVER = "forever"
 
 
 def pause_for(minutes: float) -> None:
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     PAUSE_FILE.write_text(str(time.time() + minutes * 60))
 
 
 def pause_forever() -> None:
-    DATA.mkdir(exist_ok=True)
+    DATA.mkdir(parents=True, exist_ok=True)
     PAUSE_FILE.write_text(FOREVER)
 
 
