@@ -1,1 +1,11 @@
+# personal / private - never share
+data/
+# generated
 .venv/
+models/
+Not You Locked.app/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+dist/

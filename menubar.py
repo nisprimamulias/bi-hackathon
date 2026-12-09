@@ -1,8 +1,11 @@
 """Menu bar app: .venv/bin/python menubar.py"""
+import os
+os.environ.setdefault("OPENCV_AVFOUNDATION_SKIP_AUTH", "1")   # we request access ourselves (main thread)
 import queue
 import subprocess
 import sys
 import threading
+import time
 import rumps
 from facelock import pause, store
 from facelock.config import Config, ROOT
@@ -15,6 +18,10 @@ class App(rumps.App):
         super().__init__("🔒", quit_button=None)
         self.cfg = Config.load()
         self.q = queue.Queue()
+        self.alarm = False
+        self.shown = "🔒"
+        self.title = "🔒"
+        self.was_paused_ui = None
         self.status_item = rumps.MenuItem("Status: starting")
         self.pause_menu = rumps.MenuItem("Pause protection")
         for label, mins in [("5 minutes", 5), ("15 minutes", 15), ("30 minutes", 30), ("1 hour", 60)]:
@@ -36,19 +43,27 @@ class App(rumps.App):
             kind, val = self.q.get()
             if kind == "status":
                 self.status_item.title = f"Status: {val}"
-                if "INTRUDER" in val or "surfer" in val:
-                    self.title = "🚨"
+                if val != getattr(self, "_last_status", None):
+                    self._last_status = val
+                    print(f"[{time.strftime('%H:%M:%S')}] status: {val}", flush=True)
+                self.alarm = "INTRUDER" in val or "surfer" in val
 
     def tick(self, _):
+        """Runs every second on the main thread: keeps the menu bar icon in sync."""
         left = pause.remaining()
         if left is None:
-            if self.title == "⏸" or self.title.startswith("⏸ "):
-                self.title = "🔒"
+            icon = "🚨" if self.alarm else "🔒"
         elif left == float("inf"):
-            self.title = "⏸"
+            icon = "⏸"
         else:
-            self.title = f"⏸ {int(left // 60) + 1}m"
-        self.resume_item.set_callback(None if left is None else (lambda _: pause.resume()))
+            icon = f"⏸ {int(left // 60) + 1}m"
+        if icon != self.shown:
+            self.shown = icon
+            self.title = icon
+        paused = left is not None
+        if paused != self.was_paused_ui:
+            self.was_paused_ui = paused
+            self.resume_item.set_callback((lambda _: pause.resume()) if paused else None)
 
     def report(self, _):
         actions.open_file(store.build_report(self.cfg.owner_name))
@@ -58,5 +73,25 @@ class App(rumps.App):
         rumps.quit_application()
 
 
+def single_instance():
+    """Only one monitor may own the camera. Returns the lock handle, or exits."""
+    import fcntl
+    from facelock.config import DATA
+    DATA.mkdir(exist_ok=True)
+    fh = open(DATA / "app.lock", "w")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        actions.notify("Not You? Locked.", "Already running - look for the lock icon in the menu bar")
+        sys.exit(0)
+    return fh
+
+
 if __name__ == "__main__":
+    _lock = single_instance()   # keep a reference so the lock lives as long as the app
+    from facelock.camera_auth import ensure_camera_access
+    if not ensure_camera_access():
+        actions.notify("Not You? Locked.", "Camera access is off. Enable it in System Settings > Privacy & Security > Camera")
+        print("Camera access denied", file=sys.stderr)
+        sys.exit(1)
     App().run()

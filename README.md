@@ -29,6 +29,18 @@ Allow camera access for your terminal when macOS asks (System Settings > Privacy
 Tune in `data/config.json`: `match_threshold` (0.40; raise if strangers pass, lower if you get locked out),
 `stranger_grace_s`, `away_grace_s`, `shoulder_action` (`blur`/`warn`/`lock`), `voice`.
 
+## Launch like a normal app
+```bash
+.venv/bin/python make_app.py      # builds "Not You Locked.app" (re-run after changing code)
+```
+Double-click **Not You Locked.app** (or drag it to /Applications or the Dock). A lock icon appears in the menu bar:
+Pause protection, Resume now, Show intruder report, Quit. Opening it twice is harmless (second launch exits).
+- First launch asks for camera access: click Allow.
+- To start at login: System Settings > General > Login Items > "+" > pick the app.
+- The app runs from `~/Library/Application Support/NotYouLocked` (macOS blocks apps from reading ~/Documents),
+  so its photos, settings, `app.log` and intruder snapshots live there. To pause from a terminal while the app runs:
+  `"$HOME/Library/Application Support/NotYouLocked/.venv/bin/python" "$HOME/Library/Application Support/NotYouLocked/pause.py" 15`
+
 ## Pause (e.g. screen-sharing with your boss)
 Menu bar app: **Pause protection** > 5 / 15 / 30 min, 1 hour, or until resumed. **Resume now** to end it early.
 Command line (works with `run.py`): `.venv/bin/python pause.py 15`, `pause.py forever`, `pause.py off`, `pause.py status`.
