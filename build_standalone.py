@@ -30,6 +30,7 @@ If macOS says it "cannot verify" the app (this app is not from the App Store):
    a) Click "Done" (not "Move to Trash").
    b) Open System Settings > Privacy & Security.
    c) Scroll down to the message about "IRIS" and click "Open Anyway".
+      (Terminal alternative: xattr -dr com.apple.quarantine /Applications/IRIS.app)
    d) Enter your password or use Touch ID, then click "Open".
 You only need to do this once.
 
