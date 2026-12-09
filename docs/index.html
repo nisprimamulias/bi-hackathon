@@ -30,6 +30,7 @@
   a.primary { background: var(--red); color: #fff; }
   a.ghost { border: 1.5px solid var(--line); color: var(--text); }
   .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: 13px; word-break: break-all; }
   section { padding: 40px 0; }
   h2 { font-size: 28px; margin: 0 0 20px; letter-spacing: -0.01em; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -64,8 +65,19 @@
     <a class="btn ghost" href="https://github.com/nisprimamulias/bi-hackathon/releases/latest/download/IRIS.dmg">Download for Mac (Apple Silicon)</a>
     <a class="btn ghost" href="https://github.com/nisprimamulias/bi-hackathon">View the code</a>
   </div>
-  <p class="note">100% on-device &middot; no cloud &middot; no account &middot; no extra hardware</p>
+  <p class="note">First launch: allow it once, <a href="#install" style="color:inherit">see the 3 steps</a>.<br>100% on-device &middot; no cloud &middot; no account &middot; no extra hardware</p>
 </header>
+
+<section id="install">
+  <h2>Install in 1 minute</h2>
+  <p style="color:var(--muted);max-width:760px">IRIS is not notarized by Apple yet, so the first time you open it, macOS shows <i>"Apple could not verify IRIS is free of malware"</i>. That is expected. Allow it once:</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>1. Drag to Applications</h3><p>Open <b>IRIS.dmg</b> and drag IRIS into the Applications folder.</p></div>
+    <div class="card"><h3>2. Try to open it</h3><p>Open IRIS. When macOS blocks it, click <b>Done</b> (not "Move to Bin").</p></div>
+    <div class="card"><h3>3. Open Anyway</h3><p><b>System Settings &rarr; Privacy &amp; Security</b>, scroll to Security, click <b>Open Anyway</b> next to IRIS, then enter your password or Touch ID. Only needed once.</p></div>
+  </div>
+  <p class="note">Prefer Terminal? Run <code>xattr -dr com.apple.quarantine /Applications/IRIS.app</code> and open IRIS normally. Apple Silicon Macs only.</p>
+</section>
 
 <section>
   <h2>Why it matters</h2>
